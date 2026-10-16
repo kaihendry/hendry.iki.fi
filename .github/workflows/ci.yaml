@@ -1,24 +1,68 @@
+name: Build and deploy homepage
+
 on:
   schedule:
-    - cron: 0 0 * * *
+    # Avoid the busy start of the hour. All times are UTC.
+    - cron: '17 0 * * *'
   push:
     branches:
       - main
   workflow_dispatch:
 
 permissions:
-  id-token: write
   contents: read
 
+concurrency:
+  group: homepage-deploy
+  cancel-in-progress: false
+
 jobs:
+  keepalive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      # Refresh the inactivity timer without creating empty commits.
+      - name: Keep the scheduled workflow enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yaml/enable"
+
   builddeploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     name: Build homepage and deploy
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
-      - run: go build -o feedgen
-      - uses: aws-actions/configure-aws-credentials@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: Check and build
+        run: |
+          go mod verify
+          go vet ./...
+          go test ./...
+          go build -o feedgen
+          make
+      - name: Report unavailable feeds
+        run: |
+          for feed in youtube youtube2 natalian dabase; do
+            if grep -q '<!-- feed unavailable -->' "$feed.inc"; then
+              echo "::warning title=Feed unavailable::$feed could not be refreshed"
+              echo "- $feed: unavailable" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- $feed: refreshed" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: arn:aws:iam::407461997746:role/github-actions-Role-56IHHM969DKJ
           aws-region: eu-west-2

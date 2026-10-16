@@ -36,7 +36,10 @@ func main() {
 	flag.Parse()
 
 	fp := gofeed.NewParser()
-	fp.Client = &http.Client{Transport: &uaTransport{base: http.DefaultTransport}}
+	fp.Client = &http.Client{
+		Transport: &uaTransport{base: http.DefaultTransport},
+		Timeout:   30 * time.Second,
+	}
 	url := flag.Arg(0)
 	log.Println("parsing", url)
 	var err error

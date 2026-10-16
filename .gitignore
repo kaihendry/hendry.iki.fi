@@ -1,1 +1,4 @@
 *.inc
+*.inc.tmp
+/feedgen
+/index.html
