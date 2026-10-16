@@ -13,8 +13,8 @@ DevOps and cloud engineering.
 
 December 2020 - Present | UK
 
-- Roll out enterprise AI capabilities, including MCP servers, with security guardrails that enable teams to use AI productively
-- Apply Security Engineering to the adoption and integration of AI into enterprise workflows
+- Rolled out an MCP risk assessment process across a large enterprise, using [mcphints](https://github.com/kaihendry/mcphints) to support security reviews of server tools and declared capabilities
+- Implemented AI guardrails through managed settings, tool restrictions and policies, role-based access control (RBAC), and logging
 - Lead and grow engineering teams with a focus on simplicity, reliability and practical AI adoption
 - Partnered with AWS to secure record funding for client projects and ensure best practices
 - Reduced operational overhead and improved efficiency & time to market through strategic adoption of managed services
@@ -111,7 +111,7 @@ JavaScript, PHP, Make, C, Shell, Standards processes
 ## Skills
 
 - Enterprise AI: AI adoption, Model Context Protocol (MCP) servers, AI-assisted engineering, workflow automation
-- Security Engineering: Guardrails for enterprise AI use, secure integration of AI capabilities
+- Security Engineering: MCP risk assessment, managed settings, tool restrictions and policies, role-based access control (RBAC), logging
 - Certification: [AWS Certified Security - Specialty](https://www.credly.com/users/khendry/badges)
 - Cloud Platforms: AWS, GCP
 - Infrastructure & Automation: Kubernetes, Docker, Terraform, CI/CD, Infrastructure as Code (IaC)
