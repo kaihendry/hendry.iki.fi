@@ -1,19 +1,27 @@
-AI-focused Infrastructure Leader with 25+ years of delivery experience. A
-cross-domain generalist who applies AI to modern software engineering —
-enabling teams, automating workflows, and accelerating high-quality delivery at
-scale.
+## AI & Security Engineering
+
+AI expert and infrastructure leader with 25+ years of software delivery
+experience. Working in Security Engineering to help enterprises adopt AI safely
+and unlock productivity, including rolling out Model Context Protocol (MCP)
+servers with guardrails for enterprise use.
+
+Host of the [AI Infrastructure podcast](https://dabase.com/podcast/), sharing
+practical experience and discussion on AI adoption, AI agents, security guardrails,
+DevOps and cloud engineering.
 
 ### Infrastructure Lead at Thoughtworks
 
 December 2020 - Present | UK
 
-- Leading and growing high-performing engineering teams, fostering a culture of simplicity, reliability and innovation
+- Roll out enterprise AI capabilities, including MCP servers, with security guardrails that enable teams to use AI productively
+- Apply Security Engineering to the adoption and integration of AI into enterprise workflows
+- Lead and grow engineering teams with a focus on simplicity, reliability and practical AI adoption
 - Partnered with AWS to secure record funding for client projects and ensure best practices
 - Reduced operational overhead and improved efficiency & time to market through strategic adoption of managed services
 - Grew the Infrastructure discipline, inside the company and out, contributing learning materials and videos
 
 Tech Stack:
-AWS, GCP, Go, Kubernetes, JavaScript, Serverless, Terraform, GitHub, GitLab
+MCP, AWS, GCP, Go, Kubernetes, JavaScript, Serverless, Terraform, GitHub, GitLab
 
 ### AWS Cloud Practice Lead, Teamwork/Corexpert consultancy
 
@@ -29,7 +37,7 @@ AWS, GCP, Cloud, Backup, Disaster Recovery Planning (DRP)
 
 ### Senior Engineer in Digital Science Platform in Gojek
 
-October 2019 – January 2020 | Singapore
+October 2019 - January 2020 | Singapore
 
 - Developed a process to label new instances to produce costing reports via
   parameterised Jupyter Notebooks
@@ -102,7 +110,9 @@ JavaScript, PHP, Make, C, Shell, Standards processes
 
 ## Skills
 
-- Certifications: [AWS Certified Professional](https://www.credly.com/users/khendry/badges)
+- Enterprise AI: AI adoption, Model Context Protocol (MCP) servers, AI-assisted engineering, workflow automation
+- Security Engineering: Guardrails for enterprise AI use, secure integration of AI capabilities
+- Certification: [AWS Certified Security - Specialty](https://www.credly.com/users/khendry/badges)
 - Cloud Platforms: AWS, GCP
 - Infrastructure & Automation: Kubernetes, Docker, Terraform, CI/CD, Infrastructure as Code (IaC)
 - Programming Languages: Go, Shell, JavaScript
@@ -121,6 +131,7 @@ JavaScript, PHP, Make, C, Shell, Standards processes
   the Faculty of Science in 2005 with minors in Management, Mathematics,
   Statistics, German and the Finnish language
 
-## Presentations
+## Podcast & Presentations
 
-- [https://www.youtube.com/user/kaihendry](https://www.youtube.com/user/kaihendry)
+- Host, [AI Infrastructure podcast](https://dabase.com/podcast/): practical conversations on AI, DevOps and cloud engineering, including AI guardrails and enterprise adoption
+- [Technical presentations and demonstrations on YouTube](https://www.youtube.com/user/kaihendry)
